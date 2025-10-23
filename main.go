@@ -39,7 +39,7 @@ func main() {
 			return
 		}
 		message := args[1]
-		err := executePush(message)
+		err := executePush(PushParams{message: message})
 		if err != nil {
 			fmt.Printf("%v", err)
 			return
@@ -99,19 +99,28 @@ func setupRepo(cfg RepoConfig) error {
 	return nil
 }
 
-func executePush(message string) error {
+type PushParams struct {
+	message string
+	mode    string
+}
+
+func executePush(params PushParams) error {
 	branchOut, err := exec.Command("git", "branch").Output()
 	if err != nil {
 		return err
 	}
 
 	branch := string(branchOut[2:])
-	println(branch)
+	println(len(branch))
+
+	if params.mode == "" {
+		params.mode = "-u"
+	}
 
 	bgCommands := [][]string{
 		{"git", "add", "."},
-		{"git", "commit", "-m", message},
-		{"git", "push", "-u", "origin", branch},
+		{"git", "commit", "-m", params.message},
+		{"git", "push", params.mode, "origin", branch},
 	}
 
 	for _, bgCmd := range bgCommands {
