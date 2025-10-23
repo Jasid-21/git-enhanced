@@ -100,11 +100,16 @@ func setupRepo(cfg RepoConfig) error {
 }
 
 func executePush(message string) error {
-	//setupRepo()
+	branch, err := exec.Command("git", "branch").Output()
+	if err != nil {
+		return err
+	}
+	println(branch)
+
 	bgCommands := [][]string{
 		{"git", "add", "."},
 		{"git", "commit", "-m", message},
-		{"git", "push"},
+		{"git", "push", "-u", "origin"},
 	}
 
 	for _, bgCmd := range bgCommands {
