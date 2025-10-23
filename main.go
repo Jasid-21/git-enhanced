@@ -104,7 +104,7 @@ func executePush(message string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("%s", branch)
+	fmt.Printf("%s", branch[0])
 
 	bgCommands := [][]string{
 		{"git", "add", "."},
