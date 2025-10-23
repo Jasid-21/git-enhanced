@@ -110,7 +110,7 @@ func executePush(params PushParams) error {
 		return err
 	}
 
-	branch := string(branchOut[2:])
+	branch := string(branchOut[3:])
 	println(len(branch))
 
 	if params.mode == "" {
