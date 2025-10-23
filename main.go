@@ -106,6 +106,7 @@ func executePush(message string) error {
 	}
 
 	branch := string(branchOut[2:])
+	println(branch)
 
 	bgCommands := [][]string{
 		{"git", "add", "."},
